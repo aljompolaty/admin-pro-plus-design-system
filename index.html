@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أدمن برو بلس — نظام التصميم v1.0</title>
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="docs.css">
+<script>try{var t=localStorage.getItem('ap-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="ap-root">
+
+<!-- ═════════ Icon sprite (stroke 1.75 / 24px grid / rounded) ═════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M1.5 21a7.5 7.5 0 0 1 15 0M16 4.2a4 4 0 0 1 0 7.6M22.5 21a7.5 7.5 0 0 0-4.5-6.9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+</svg>
+
+<!-- ═════════ Header ═════════ -->
+<header class="doc-header">
+  <button class="ap-btn ap-btn--ghost ap-btn--icon doc-menu-btn" id="menuBtn" aria-label="القائمة"><svg class="ap-icon"><use href="#i-menu"/></svg></button>
+  <img class="logo logo-on-light" src="assets/logo/logo-compact.png" alt="أدمن برو بلس">
+  <img class="logo logo-on-dark" src="assets/logo/logo-compact-reversed.png" alt="أدمن برو بلس">
+  <div class="doc-header__title">نظام التصميم <span class="ap-badge ap-badge--consulting">v1.0.0</span></div>
+  <div class="doc-header__tools">
+    <div class="ap-segmented" id="themeSwitch" role="group" aria-label="وضع الألوان">
+      <button data-t="light" class="is-active">فاتح</button>
+      <button data-t="dark-navy">كحلي</button>
+      <button data-t="dark-graphite">جرافيت</button>
+      <button data-t="dark-midnight">ليلي</button>
+    </div>
+  </div>
+</header>
+
+<div class="doc-layout">
+<!-- ═════════ Nav ═════════ -->
+<nav class="doc-nav" id="docNav">
+  <h6>البداية</h6>
+  <a href="#overview">نظرة عامة</a>
+  <h6>الهوية</h6>
+  <a href="#logo">الشعار</a>
+  <a href="#leaf">شكل البتلة والأنماط</a>
+  <h6>الأساسيات</h6>
+  <a href="#color">الألوان</a>
+  <a href="#dark">خيارات الوضع الداكن</a>
+  <a href="#contrast">التباين وإمكانية الوصول</a>
+  <a href="#type">الطباعة</a>
+  <a href="#space">المسافات والشبكة</a>
+  <a href="#radius">الزوايا والظلال</a>
+  <a href="#icons">الأيقونات</a>
+  <a href="#motion">الحركة</a>
+  <h6>المكوّنات</h6>
+  <a href="#buttons">الأزرار</a>
+  <a href="#forms">حقول الإدخال</a>
+  <a href="#badges">الشارات والوسوم</a>
+  <a href="#nav-comp">التنقل والتبويبات</a>
+  <a href="#feedback">التنبيهات والحوارات</a>
+  <a href="#data">الجداول والتقدّم</a>
+  <a href="#states">الحالات الفارغة والتحميل</a>
+  <h6>أنماط المنصة</h6>
+  <a href="#catalog">الكتالوج والتسجيل</a>
+  <a href="#lms">التعلّم الإلكتروني</a>
+  <a href="#corporate">حسابات الشركات</a>
+  <h6>المحتوى والكود</h6>
+  <a href="#voice">صوت المحتوى</a>
+  <a href="#code">الكود والتصدير</a>
+  <a href="#changelog">سجل الإصدارات</a>
+</nav>
+
+<main>
+<!-- ═════════ 00 Overview ═════════ -->
+<section id="overview">
+  <div class="doc-hero">
+    <div class="doc-hero__pattern" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <span class="doc-hero__eyebrow"><span class="ap-leafmark" style="width:14px"><i></i><i></i><i></i><i></i></span> Admin Pro Plus Design System</span>
+    <h1>نظام تصميم واحد لمنصة التدريب والاستشارات</h1>
+    <p>هذا المرجع موجّه للمصممين والمطوّرين الذين سيبنون منصة أدمن برو بلس، وهي منصة تجمع كتالوج الدورات والتسجيل فيها مع التعلّم الإلكتروني، وتخدم الأفراد والشركات. القيم كلها مأخوذة من شعار 2025 ومن ملفات الـ tokens.</p>
+    <div class="doc-hero__meta">
+      <div><b class="ap-num">4</b><span>ألوان من الشعار</span></div>
+      <div><b class="ap-num">4</b><span>أوضاع ألوان</span></div>
+      <div><b class="ap-num">30+</b><span>مكوّنا</span></div>
+      <div><b class="ap-num">AA</b><span>WCAG 2.1 لكل النصوص</span></div>
+    </div>
+  </div>
+
+  <div class="doc-section" style="padding-top:var(--space-12)">
+    <div class="grid g4">
+      <div class="principle"><span class="ap-leafmark"><i></i><i></i><i></i><i></i></span><h4>موثوق قبل أن يكون لافتا</h4><p>عملاء المركز شركات وجهات حكومية. لذلك تأتي الثقة والوضوح قبل الإبهار البصري.</p></div>
+      <div class="principle"><span class="ap-leafmark"><i></i><i></i><i></i><i></i></span><h4>البتلة هي التوقيع</h4><p>زاوية حادة وزاوية مستديرة متقابلتان. هذا الشكل يتكرر في البطاقات والأزرار وإطارات الصور.</p></div>
+      <div class="principle"><span class="ap-leafmark"><i></i><i></i><i></i><i></i></span><h4>اللون يحمل معنى</h4><p>الأزرق للإجراءات، والبرتقالي للتدريب، والأخضر للإنجاز، والأحمر للمؤتمرات والتنبيه. لا يستخدم أي لون للزينة فقط.</p></div>
+      <div class="principle"><span class="ap-leafmark"><i></i><i></i><i></i><i></i></span><h4>عربي أولا</h4><p>صمّم كل مكوّن للاتجاه من اليمين لليسار أولا، ثم يعكس للإنجليزية بالخصائص المنطقية.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 01 Logo ═════════ -->
+<section class="doc-section" id="logo">
+  <div class="doc-section__head"><span class="doc-section__num">01</span><h2>الشعار</h2></div>
+  <p class="doc-lead">نعتمد ملفات شعار 2025 وحدها. شعار البروفايل القديم الذي يحمل عبارة «For Administrative Training» لا يستخدم في المنصة.</p>
+
+  <h3>نسخ الشعار</h3>
+  <p>اختر النسخة حسب المساحة المتاحة واتجاه الصفحة.</p>
+  <div class="grid g2">
+    <div class="logo-tile"><div class="logo-tile__art"><img src="assets/logo/logo-full-icon-right.png" alt=""></div><div class="logo-tile__cap"><b>الأفقي الكامل — الرمز يمينا</b><span>الواجهات العربية: تذييل الموقع، الفواتير، الشهادات، البريد الإلكتروني</span></div></div>
+    <div class="logo-tile"><div class="logo-tile__art"><img src="assets/logo/logo-full-icon-left.png" alt=""></div><div class="logo-tile__cap"><b>الأفقي الكامل — الرمز يسارا</b><span>الواجهات الإنجليزية (LTR) والمراسلات الدولية</span></div></div>
+    <div class="logo-tile"><div class="logo-tile__art"><img src="assets/logo/logo-compact.png" alt=""></div><div class="logo-tile__cap"><b>المختصر — الرمز والاسم</b><span>رأس المنصة، ولوحات التحكم، والقوائم. النسخة الافتراضية للتطبيق</span></div></div>
+    <div class="logo-tile"><div class="logo-tile__art"><img src="assets/logo/logo-stacked.png" alt="" style="max-height:150px"></div><div class="logo-tile__cap"><b>العمودي</b><span>شاشة البداية، والمنشورات المربعة، وصورة الحساب، والشهادات</span></div></div>
+  </div>
+
+  <h3>على الخلفيات الداكنة</h3>
+  <p>على الخلفيات الكحلية والداكنة يتحول النص إلى الأبيض، وتبقى ألوان البتلات الأربع كما هي.</p>
+  <div class="grid g3">
+    <div class="logo-tile"><div class="logo-tile__art is-dark"><img src="assets/logo/logo-compact-reversed.png" alt=""></div><div class="logo-tile__cap"><b>على الكحلي navy-900</b><span>الخيار المفضّل في الواجهات التسويقية</span></div></div>
+    <div class="logo-tile"><div class="logo-tile__art is-dark" style="background:#000"><img src="assets/logo/logo-stacked-reversed.png" alt="" style="max-height:140px"></div><div class="logo-tile__cap"><b>على الأسود</b><span>الوضع الليلي وشاشات العرض</span></div></div>
+    <div class="logo-tile"><div class="logo-tile__art is-blue"><img src="assets/logo/logo-full-icon-left-reversed.png" alt=""></div><div class="logo-tile__cap"><b>على الأزرق blue-700</b><span>مقبول، لكن البتلة الزرقاء تفقد بروزها. استخدمه بحذر</span></div></div>
+  </div>
+  <div class="note"><svg class="ap-icon"><use href="#i-info"/></svg><div><b>ملاحظة إنتاجية:</b> النسخ البيضاء (reversed) هنا مولّدة آليا من ملفات PNG. للطباعة والاستخدام النهائي اطلبوا من المصمم ملفات SVG رسمية لهذه النسخ.</div></div>
+
+  <h3>المساحة الآمنة والحد الأدنى للحجم</h3>
+  <p>المساحة الآمنة حول الشعار تساوي عرض بتلة واحدة (x). لا يدخل أي عنصر في هذه المساحة.</p>
+  <div class="grid g2">
+    <div class="demo demo--canvas" style="display:grid;place-items:center">
+      <div class="clearspace"><img src="assets/logo/logo-compact.png" alt=""><span class="clearspace__x" style="top:14px;left:50%">x</span><span class="clearspace__x" style="bottom:14px;left:50%">x</span><span class="clearspace__x" style="top:50%;left:16px">x</span><span class="clearspace__x" style="top:50%;right:16px">x</span></div>
+    </div>
+    <div class="ap-table-wrap"><table class="ap-table">
+      <thead><tr><th>النسخة</th><th>رقمي (أدنى عرض)</th><th>طباعة</th></tr></thead>
+      <tbody>
+        <tr><td>الأفقي الكامل</td><td class="ap-num">180px</td><td class="ap-num">45mm</td></tr>
+        <tr><td>المختصر</td><td class="ap-num">120px</td><td class="ap-num">30mm</td></tr>
+        <tr><td>العمودي</td><td class="ap-num">96px</td><td class="ap-num">25mm</td></tr>
+        <tr><td>الرمز وحده (favicon)</td><td class="ap-num">16px</td><td class="ap-num">8mm</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <h3>استخدامات ممنوعة</h3>
+  <p>هذه الأخطاء تتكرر كثيرا عند تطبيق الشعار، فتجنّبها.</p>
+  <div class="grid g4">
+    <div class="logo-tile dont"><span class="dont__mark">✕</span><div class="logo-tile__art"><img src="assets/logo/logo-compact.png" alt="" style="transform:scaleX(1.5)"></div><div class="logo-tile__cap"><b>لا تمطّ الشعار</b><span>حافظ على النسبة الأصلية دائما</span></div></div>
+    <div class="logo-tile dont"><span class="dont__mark">✕</span><div class="logo-tile__art"><img src="assets/logo/logo-compact.png" alt="" style="filter:hue-rotate(140deg)"></div><div class="logo-tile__cap"><b>لا تغيّر ألوان البتلات</b><span>ولا تغيّر ترتيبها</span></div></div>
+    <div class="logo-tile dont"><span class="dont__mark">✕</span><div class="logo-tile__art is-dark"><img src="assets/logo/logo-compact.png" alt=""></div><div class="logo-tile__cap"><b>لا تضع النص الأسود على الداكن</b><span>استخدم النسخة البيضاء</span></div></div>
+    <div class="logo-tile dont"><span class="dont__mark">✕</span><div class="logo-tile__art"><img src="assets/logo/logo-compact.png" alt="" style="transform:rotate(-12deg);filter:drop-shadow(4px 6px 4px rgba(0,0,0,.4))"></div><div class="logo-tile__cap"><b>لا تدوّر الشعار ولا تضف ظلالا</b><span>ولا تضف تأثيرات أو حدودا</span></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 02 Leaf ═════════ -->
+<section class="doc-section" id="leaf">
+  <div class="doc-section__head"><span class="doc-section__num">02</span><h2>شكل البتلة والأنماط</h2></div>
+  <p class="doc-lead">كل بتلة في الشعار لها زاويتان حادتان وزاويتان مستديرتان متقابلتان. حوّلنا هذا الشكل إلى token اسمه <code>--radius-leaf-*</code>، فيعرف المستخدم الهوية من شكل البطاقة قبل أن يرى الشعار.</p>
+  <div class="grid g4">
+    <div class="rbox" style="border-radius:var(--radius-leaf-sm)">leaf-sm<span>4px 12px</span></div>
+    <div class="rbox" style="border-radius:var(--radius-leaf-md)">leaf-md<span>4px 20px</span></div>
+    <div class="rbox" style="border-radius:var(--radius-leaf-lg)">leaf-lg<span>6px 32px</span></div>
+    <div class="rbox" style="border-radius:var(--radius-leaf-xl)">leaf-xl<span>8px 48px</span></div>
+  </div>
+  <div class="note"><svg class="ap-icon"><use href="#i-info"/></svg><div><b>قاعدة الاستخدام:</b> استخدم شكل البتلة في العناصر البارزة فقط، مثل بطاقات الدورات وإطارات الصور والأزرار الرئيسية في الواجهات التسويقية والشارات والنوافذ المنبثقة. الحقول والجداول والقوائم تأخذ زوايا متماثلة (<code>radius-md</code>) حتى تبقى الواجهة هادئة.</div></div>
+
+  <h3>أنماط الخلفية</h3>
+  <p>ثلاثة أنماط مأخوذة من البروفايل الحالي للمركز.</p>
+  <div class="grid g3">
+    <div><div class="pattern pattern--outline"></div><p class="ap-caption" style="margin-top:10px"><b>شبكة البتلات الخطية</b> تستخدم علامة مائية خلف المحتوى وفي الحالات الفارغة والصفحات الداخلية، بلون <code>neutral-300</code>.</p></div>
+    <div><div class="pattern pattern--navy"><div class="pq"><i></i><i></i><i></i><i></i></div><div class="pt">نضيف لك القيمة</div></div><p class="ap-caption" style="margin-top:10px"><b>البتلات الملوّنة على الكحلي</b> تستخدم في أقسام البطل (hero) والإعلانات والدعوة للتسجيل. تظهر مقصوصة عند حافة القسم.</p></div>
+    <div><div class="photo-quad"><i></i><i></i><i></i><i></i></div><p class="ap-caption" style="margin-top:10px"><b>إطار الصور الرباعي</b> صورة واحدة مقسّمة على أربع بتلات، كما في غلاف البروفايل. يستخدم في صفحة «من نحن» وصفحات المؤتمرات.</p></div>
+  </div>
+</section>
+
+<!-- ═════════ 03 Color ═════════ -->
+<section class="doc-section" id="color">
+  <div class="doc-section__head"><span class="doc-section__num">03</span><h2>الألوان</h2></div>
+  <p class="doc-lead">الألوان الأربعة مأخوذة بدقة من ملف شعار 2025. أضفنا إليها لونا كحليا للاتجاه الهجين، ولونا محايدا مائلا للأزرق. اضغط أي لون لنسخ قيمته.</p>
+
+  <h3>ألوان العلامة</h3>
+  <p>كل لون له دور محدد في المنصة.</p>
+  <div class="grid g4" id="brandSwatches"></div>
+
+  <h3>قاعدة 60 / 30 / 10</h3>
+  <p>توزيع الألوان المقترح في أي شاشة.</p>
+  <div class="ratio-bar">
+    <div style="flex:60;background:var(--bg-canvas);color:var(--text-secondary)">60% محايد وأبيض</div>
+    <div style="flex:30;background:var(--navy-900);color:#fff">30% كحلي وأزرق</div>
+    <div style="flex:10;background:linear-gradient(90deg,var(--orange-500),var(--green-500),var(--red-500));color:#fff">10%</div>
+  </div>
+  <p class="ap-caption" style="margin-top:10px">نسبة الـ 10% تذهب للبرتقالي والأخضر والأحمر، وتستخدم للتصنيف والإشارة. لا تستخدم أبدا خلفية لمساحات كبيرة.</p>
+
+  <h3>تدرجات الألوان</h3>
+  <p>11 درجة لكل لون، مولّدة في فضاء OKLCH حتى يكون التدرج متساويا بصريا. الدرجة 500 في الألوان الأربعة هي لون الشعار نفسه.</p>
+  <div id="scales"></div>
+  <div class="note"><svg class="ap-icon"><use href="#i-alert"/></svg><div><b>مهم:</b> ألوان الشعار الأصلية (500) لا تحقق تباين 4.5:1 على الأبيض، فالأزرق يحقق 3.37 والبرتقالي 2.49. لذلك تأخذ النصوص والأزرار الدرجات 600 و700، ويبقى اللون الأصلي للزخارف والأيقونات الكبيرة والشعار.</div></div>
+
+  <h3>ترميز الأقسام بالألوان</h3>
+  <p>كل نوع محتوى في المنصة له لون ثابت. هذا يساعد المستخدم على معرفة نوع المحتوى بنظرة سريعة.</p>
+  <div class="grid g4">
+    <div class="ap-card ap-card__body"><span class="ap-badge ap-badge--training ap-badge--dot">دورة تدريبية</span><p class="ap-body-sm" style="color:var(--text-secondary);margin:12px 0 0">الدورات الحضورية والافتراضية والتدريب داخل المؤسسات. اللون: <code>--cat-training</code></p></div>
+    <div class="ap-card ap-card__body"><span class="ap-badge ap-badge--certificate ap-badge--dot">شهادة وإنجاز</span><p class="ap-body-sm" style="color:var(--text-secondary);margin:12px 0 0">إتمام الدورات والشهادات الاحترافية والتقدّم. اللون: <code>--cat-certificate</code></p></div>
+    <div class="ap-card ap-card__body"><span class="ap-badge ap-badge--event ap-badge--dot">مؤتمر وفعالية</span><p class="ap-body-sm" style="color:var(--text-secondary);margin:12px 0 0">المؤتمرات والندوات والدورات الدولية. اللون: <code>--cat-event</code></p></div>
+    <div class="ap-card ap-card__body"><span class="ap-badge ap-badge--consulting ap-badge--dot">استشارة</span><p class="ap-body-sm" style="color:var(--text-secondary);margin:12px 0 0">الاستشارات الإدارية وتطوير الأعمال. اللون: <code>--cat-consulting</code></p></div>
+  </div>
+
+  <h3>الـ Tokens الدلالية <span class="ap-badge" id="semThemeName">فاتح</span></h3>
+  <p>في الكود استخدم دائما الأسماء الدلالية، لا قيم الألوان المباشرة. تتغير القيم تلقائيا حسب الوضع المختار في الأعلى.</p>
+  <div class="ap-table-wrap"><table class="ap-table sem-table"><thead><tr><th></th><th>Token</th><th>المرجع</th><th>القيمة</th><th>الاستخدام</th></tr></thead><tbody id="semTable"></tbody></table></div>
+</section>
+
+<!-- ═════════ 04 Dark ═════════ -->
+<section class="doc-section" id="dark">
+  <div class="doc-section__head"><span class="doc-section__num">04</span><h2>خيارات الوضع الداكن</h2></div>
+  <p class="doc-lead">هناك ثلاثة خيارات داكنة، كلها مبنية على نفس الـ tokens الدلالية. يمكن أن تعتمد المنصة خيارا واحدا، أو تتيح للمستخدم الاختيار. جرّب كل خيار على الصفحة كاملة من الأزرار في أعلى الصفحة.</p>
+  <div class="grid g4" id="themeCards"></div>
+  <div class="ap-table-wrap" style="margin-top:var(--space-6)"><table class="ap-table">
+    <thead><tr><th>الخيار</th><th>الخلفية</th><th>الطابع</th><th>متى نستخدمه</th></tr></thead>
+    <tbody>
+      <tr><td><b>كحلي</b> <span class="ap-badge ap-badge--success">موصى به</span></td><td><code>navy-950</code></td><td>دافئ ومرتبط بالعلامة، ويمتد طبيعيا من الواجهات التسويقية الكحلية</td><td>الخيار الافتراضي للوضع الداكن في المنصة</td></tr>
+      <tr><td><b>جرافيت</b></td><td><code>neutral-950</code></td><td>محايد وهادئ، والتركيز فيه على المحتوى</td><td>مشغّل الفيديو وجلسات التعلّم الطويلة، حيث يجب ألا تنافس الخلفية المحتوى</td></tr>
+      <tr><td><b>ليلي</b></td><td><code>#000000</code></td><td>أعلى تباين ويوفّر البطارية</td><td>شاشات OLED والجوال ليلا، وخيار لإمكانية الوصول</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ═════════ 05 Contrast ═════════ -->
+<section class="doc-section" id="contrast">
+  <div class="doc-section__head"><span class="doc-section__num">05</span><h2>التباين وإمكانية الوصول</h2></div>
+  <p class="doc-lead">تحسب نسب التباين مباشرة من الـ tokens لكل الأوضاع الأربعة. المعيار: 4.5:1 للنص العادي، و3:1 للعناصر التفاعلية والحدود (WCAG 2.1 AA).</p>
+  <div class="ap-segmented" id="contrastTabs" style="margin-bottom:var(--space-4)"></div>
+  <div class="ap-table-wrap"><table class="ap-table"><thead><tr><th>عيّنة</th><th>النص / العنصر</th><th>الخلفية</th><th>النوع</th><th>النسبة</th><th>AA</th><th>AAA</th></tr></thead><tbody id="contrastTable"></tbody></table></div>
+  <div class="grid g3" style="margin-top:var(--space-6)">
+    <div class="principle"><h4>التركيز المرئي</h4><p>كل عنصر تفاعلي يظهر حلقة تركيز <code>--focus-ring</code> بسماكة 2px وفجوة 3px عند التنقل بلوحة المفاتيح.</p></div>
+    <div class="principle"><h4>مساحة اللمس</h4><p>أصغر مساحة لمس 44×44px على الجوال، والزر الصغير (34px) يستخدم على سطح المكتب فقط.</p></div>
+    <div class="principle"><h4>الحركة المخففة</h4><p>عند تفعيل <code>prefers-reduced-motion</code> في جهاز المستخدم تصبح مدد الحركة كلها صفرا تلقائيا.</p></div>
+  </div>
+</section>
+
+<!-- ═════════ 06 Type ═════════ -->
+<section class="doc-section" id="type">
+  <div class="doc-section__head"><span class="doc-section__num">06</span><h2>الطباعة</h2></div>
+  <p class="doc-lead">الخط الرسمي الوحيد هو Hacen Saudi Arabia بوزنين: العادي للنصوص، و XL للعناوين والتسميات. الخط يدعم الحروف العربية واللاتينية معا، فلا حاجة لخط ثان.</p>
+  <div class="grid g2">
+    <div class="specimen"><p class="specimen__big" style="font-weight:400">أب</p><b>Hacen Saudi Arabia — Regular</b><p class="ap-caption">font-weight: 400 · للنصوص والفقرات والحقول</p><p class="specimen__chars" style="font-weight:400">ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي<br>Aa Bb Cc 0123456789 ٠١٢٣٤٥٦٧٨٩</p></div>
+    <div class="specimen"><p class="specimen__big" style="font-weight:800">أب</p><b>Hacen Saudi Arabia — XL</b><p class="ap-caption">font-weight: 800 · للعناوين والأزرار والتسميات</p><p class="specimen__chars" style="font-weight:800">ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي<br>Aa Bb Cc 0123456789 ٠١٢٣٤٥٦٧٨٩</p></div>
+  </div>
+
+  <h3>سلّم الأحجام</h3>
+  <p>ارتفاع السطر في العربية أكبر منه في اللاتينية لاستيعاب النقاط والحركات. لا يقل ارتفاع السطر في الفقرات عن 1.7.</p>
+  <div class="demo" id="typeScale"></div>
+
+  <div class="grid g2" style="margin-top:var(--space-6)">
+    <div class="ap-alert ap-alert--success"><svg class="ap-icon"><use href="#i-check-circle"/></svg><div><p class="ap-alert__title">افعل</p><p class="ap-alert__text">استخدم الأرقام الغربية (0-9) في الأسعار والتواريخ والجداول لتسهيل القراءة والمقارنة. اجعل طول السطر بين 60 و75 حرفا. ومحاذاة النص تتبع اتجاه اللغة (start).</p></div></div>
+    <div class="ap-alert ap-alert--danger"><svg class="ap-icon"><use href="#i-x-circle"/></svg><div><p class="ap-alert__title">لا تفعل</p><p class="ap-alert__text">لا تضف تباعدا بين الحروف (letter-spacing) في العربية، ولا تستخدم المائل ولا الضبط الكامل (justify). التطويل بالكشيدة «فريـــقنا» مسموح في العناوين التسويقية الكبيرة فقط، وممنوع في واجهة المنصة. ولا تستخدم الحركات (الفتحة والضمة والكسرة والسكون والتنوين) في نصوص الواجهة.</p></div></div>
+  </div>
+  <div class="note"><svg class="ap-icon"><use href="#i-alert"/></svg><div><b>ملاحظة تقنية عن الخط:</b> ملف Hacen Saudi Arabia الحالي (إصدار 2007) فيه خلل: إذا اجتمعت الشدة مع الفتحة أو الضمة في الفقرة نفسها، يتعطل تكسير الأسطر في المتصفح وتخرج الفقرة عن حدودها. القاعدة: الشدة وحدها مسموحة عند الحاجة، مثل «سجّل»، أما بقية الحركات فلا تُستخدم. ويُفضّل أن يوفّر المصمم نسخة WOFF2 مرخّصة وحديثة من الخط.</div></div>
+</section>
+
+<!-- ═════════ 07 Space ═════════ -->
+<section class="doc-section" id="space">
+  <div class="doc-section__head"><span class="doc-section__num">07</span><h2>المسافات والشبكة</h2></div>
+  <p class="doc-lead">كل المسافات من مضاعفات 4px. استخدم الـ tokens، لا الأرقام المباشرة.</p>
+  <div class="grid g2">
+    <div class="demo" id="spaceScale"></div>
+    <div>
+      <div class="ap-table-wrap"><table class="ap-table">
+        <thead><tr><th>نقطة التوقف</th><th>العرض</th><th>الأعمدة</th><th>الفاصل</th><th>الهامش</th></tr></thead>
+        <tbody>
+          <tr><td>جوال</td><td class="ap-num">&lt; 640</td><td>4</td><td class="ap-num">16px</td><td class="ap-num">16px</td></tr>
+          <tr><td><code>sm</code></td><td class="ap-num">640</td><td>4</td><td class="ap-num">16px</td><td class="ap-num">24px</td></tr>
+          <tr><td><code>md</code> تابلت</td><td class="ap-num">768</td><td>8</td><td class="ap-num">24px</td><td class="ap-num">32px</td></tr>
+          <tr><td><code>lg</code></td><td class="ap-num">1024</td><td>12</td><td class="ap-num">24px</td><td class="ap-num">32px</td></tr>
+          <tr><td><code>xl</code> سطح المكتب</td><td class="ap-num">1280</td><td>12</td><td class="ap-num">24px</td><td>تلقائي (أقصى عرض 1280)</td></tr>
+          <tr><td><code>2xl</code></td><td class="ap-num">1536</td><td>12</td><td class="ap-num">32px</td><td>تلقائي</td></tr>
+        </tbody></table></div>
+      <div class="demo" style="margin-top:var(--space-4)"><span class="demo-label">شبكة 12 عمودا</span><div class="bp-cols" style="grid-template-columns:repeat(12,1fr);margin-top:12px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 08 Radius / Shadow ═════════ -->
+<section class="doc-section" id="radius">
+  <div class="doc-section__head"><span class="doc-section__num">08</span><h2>الزوايا والظلال</h2></div>
+  <p class="doc-lead">الظلال في الوضع الفاتح مائلة قليلا للكحلي بدل الرمادي. وفي الأوضاع الداكنة نعتمد على الحدود والطبقات أكثر من الظلال.</p>
+  <h3>الزوايا</h3>
+  <p>الحقول تأخذ <code>md</code>، والبطاقات <code>lg</code>، والشارات الدائرية <code>full</code>.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))" id="radiusScale"></div>
+  <h3>الظلال</h3>
+  <p>كل مستوى ارتفاع له استخدام محدد.</p>
+  <div class="demo demo--canvas"><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-6)">
+    <div class="shbox" style="box-shadow:var(--shadow-xs)">xs<br><span class="ap-caption">بطاقة ثابتة</span></div>
+    <div class="shbox" style="box-shadow:var(--shadow-sm)">sm<br><span class="ap-caption">مقبض، شارة</span></div>
+    <div class="shbox" style="box-shadow:var(--shadow-md)">md<br><span class="ap-caption">قائمة منسدلة</span></div>
+    <div class="shbox" style="box-shadow:var(--shadow-lg)">lg<br><span class="ap-caption">بطاقة عند المرور</span></div>
+    <div class="shbox" style="box-shadow:var(--shadow-xl)">xl<br><span class="ap-caption">نافذة، إشعار</span></div>
+  </div></div>
+</section>
+
+<!-- ═════════ 09 Icons ═════════ -->
+<section class="doc-section" id="icons">
+  <div class="doc-section__head"><span class="doc-section__num">09</span><h2>الأيقونات</h2></div>
+  <p class="doc-lead">الأيقونات خطية على شبكة 24px، بسماكة 1.75 ونهايات مستديرة، وتتوافق مع مكتبة <b>Lucide</b> المفتوحة. نوصي باعتمادها في المنصة. الأيقونات التي تدل على اتجاه، كالأسهم، تعكس تلقائيا في العربية بالكلاس <code>.ap-flip</code>.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px" id="iconGrid"></div>
+  <div class="grid g3" style="margin-top:var(--space-5)">
+    <div class="demo-row"><svg class="ap-icon ap-icon--sm"><use href="#i-calendar"/></svg><code>16px</code> داخل النصوص والشارات</div>
+    <div class="demo-row"><svg class="ap-icon"><use href="#i-calendar"/></svg><code>20px</code> الأزرار والحقول (افتراضي)</div>
+    <div class="demo-row"><svg class="ap-icon ap-icon--lg"><use href="#i-calendar"/></svg><code>24px</code> التنقل والعناوين</div>
+  </div>
+</section>
+
+<!-- ═════════ 10 Motion ═════════ -->
+<section class="doc-section" id="motion">
+  <div class="doc-section__head"><span class="doc-section__num">10</span><h2>الحركة</h2></div>
+  <p class="doc-lead">الحركة هادئة وسريعة، ووظيفتها أن تشرح ما يحدث في الواجهة لا أن تزيّنها. اضغط على أي مسار لمشاهدة الحركة.</p>
+  <div class="grid g2">
+    <div class="demo" id="motionDemo"></div>
+    <div class="ap-table-wrap"><table class="ap-table">
+      <thead><tr><th>المدة</th><th>القيمة</th><th>الاستخدام</th></tr></thead>
+      <tbody>
+        <tr><td><code>instant</code></td><td>80ms</td><td>تغيير لون عند المرور</td></tr>
+        <tr><td><code>fast</code></td><td>140ms</td><td>الأزرار، المفاتيح، الحقول</td></tr>
+        <tr><td><code>base</code></td><td>220ms</td><td>البطاقات، القوائم المنسدلة، التبويبات</td></tr>
+        <tr><td><code>slow</code></td><td>340ms</td><td>النوافذ المنبثقة، الأدراج الجانبية</td></tr>
+        <tr><td><code>slower</code></td><td>520ms</td><td>أشرطة التقدّم، الانتقال بين الصفحات</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<!-- ═════════ 11 Buttons ═════════ -->
+<section class="doc-section" id="buttons">
+  <div class="doc-section__head"><span class="doc-section__num">11</span><h2>الأزرار</h2></div>
+  <p class="doc-lead">يكفي زر رئيسي واحد في كل شاشة أو قسم. نص الزر فعل يصف النتيجة، مثل «سجّل في الدورة» بدل «إرسال».</p>
+  <div class="demo">
+    <div class="demo-row"><span class="demo-label">الأنواع</span>
+      <button class="ap-btn">سجّل في الدورة</button>
+      <button class="ap-btn ap-btn--secondary">احجز استشارة</button>
+      <button class="ap-btn ap-btn--outline">تفاصيل البرنامج</button>
+      <button class="ap-btn ap-btn--ghost">إلغاء</button>
+      <button class="ap-btn ap-btn--danger">إلغاء التسجيل</button>
+      <button class="ap-btn ap-btn--link">عرض كل الدورات</button>
+    </div>
+    <div class="demo-row"><span class="demo-label">الأحجام وشكل البتلة</span>
+      <button class="ap-btn ap-btn--lg ap-btn--leaf">ابدأ رحلتك التدريبية</button>
+      <button class="ap-btn">متوسط 44px</button>
+      <button class="ap-btn ap-btn--sm">صغير 34px</button>
+      <button class="ap-btn ap-btn--leaf ap-btn--secondary">زر بتلة</button>
+    </div>
+    <div class="demo-row"><span class="demo-label">مع أيقونة والحالات</span>
+      <button class="ap-btn"><svg class="ap-icon"><use href="#i-download"/></svg>حمّل الشهادة</button>
+      <button class="ap-btn ap-btn--outline">التالي<svg class="ap-icon ap-flip"><use href="#i-chevron-right"/></svg></button>
+      <button class="ap-btn ap-btn--outline ap-btn--icon" aria-label="المفضلة"><svg class="ap-icon"><use href="#i-heart"/></svg></button>
+      <button class="ap-btn is-loading">جار الحفظ</button>
+      <button class="ap-btn" disabled>غير متاح</button>
+    </div>
+    <div class="demo-classes"><code>.ap-btn</code><code>--secondary</code><code>--outline</code><code>--ghost</code><code>--danger</code><code>--link</code><code>--sm / --lg</code><code>--leaf</code><code>--icon</code><code>--block</code><code>.is-loading</code></div>
+  </div>
+</section>
+
+<!-- ═════════ 12 Forms ═════════ -->
+<section class="doc-section" id="forms">
+  <div class="doc-section__head"><span class="doc-section__num">12</span><h2>حقول الإدخال</h2></div>
+  <p class="doc-lead">التسمية دائما فوق الحقل، ولا يستعمل النص المؤقت (placeholder) بديلا عنها. رسالة الخطأ تظهر تحت الحقل وتشرح للمستخدم كيف يصلح الخطأ.</p>
+  <div class="demo">
+    <div class="grid g3">
+      <label class="ap-field"><span class="ap-field__label">الاسم الكامل<span class="req">*</span></span><input class="ap-input" placeholder="كما سيظهر في الشهادة"><span class="ap-field__hint">سيطبع الاسم على شهادة الإتمام</span></label>
+      <label class="ap-field is-error"><span class="ap-field__label">رقم الجوال<span class="req">*</span></span><input class="ap-input ap-num" value="5512" dir="ltr" style="text-align:end"><span class="ap-field__hint">أدخل رقما قطريا من 8 خانات، مثل 3344 3346</span></label>
+      <label class="ap-field is-success"><span class="ap-field__label">البريد الإلكتروني</span><input class="ap-input" value="name@company.qa" dir="ltr" style="text-align:end"><span class="ap-field__hint">البريد صحيح</span></label>
+      <label class="ap-field"><span class="ap-field__label">المسار التدريبي</span><select class="ap-select"><option>الإدارة والمهارات الإدارية</option><option>الاستراتيجية والتخطيط</option><option>الموارد البشرية والتدريب</option></select></label>
+      <label class="ap-field"><span class="ap-field__label">بحث</span><span class="ap-input-group"><svg class="ap-icon"><use href="#i-search"/></svg><input class="ap-input" placeholder="ابحث عن دورة أو مدرب"></span></label>
+      <label class="ap-field"><span class="ap-field__label">جهة العمل</span><input class="ap-input" disabled value="مرتبط بحساب الشركة"></label>
+      <label class="ap-field" style="grid-column:1/-1"><span class="ap-field__label">ما الذي تتوقعه من البرنامج؟</span><textarea class="ap-textarea" placeholder="اكتب احتياجك التدريبي باختصار، وسنستخدمه في تخصيص الحالات العملية"></textarea></label>
+    </div>
+    <div class="demo-row" style="margin-top:var(--space-6);gap:var(--space-6)">
+      <label class="ap-check"><input type="checkbox" checked>حضوري</label>
+      <label class="ap-check"><input type="checkbox">افتراضي</label>
+      <label class="ap-check"><input type="checkbox" disabled>في مقر العمل</label>
+      <label class="ap-check"><input type="radio" name="r" checked>فرد</label>
+      <label class="ap-check"><input type="radio" name="r">شركة</label>
+      <label class="ap-check"><input type="checkbox" class="ap-switch" checked>إشعارات البريد</label>
+    </div>
+    <div class="demo-classes"><code>.ap-field</code><code>.is-error</code><code>.is-success</code><code>.ap-input</code><code>.ap-select</code><code>.ap-textarea</code><code>.ap-input-group</code><code>.ap-check</code><code>.ap-switch</code></div>
+  </div>
+</section>
+
+<!-- ═════════ 13 Badges ═════════ -->
+<section class="doc-section" id="badges">
+  <div class="doc-section__head"><span class="doc-section__num">13</span><h2>الشارات والوسوم والتقييم</h2></div>
+  <p class="doc-lead">الشارات تأخذ شكل البتلة الصغير. أما رقائق الفلترة (chips) فدائرية حتى يميّزها المستخدم كعناصر قابلة للضغط.</p>
+  <div class="demo">
+    <div class="demo-row"><span class="demo-label">التصنيف</span><span class="ap-badge ap-badge--training ap-badge--dot">دورة تدريبية</span><span class="ap-badge ap-badge--certificate ap-badge--dot">شهادة معتمدة</span><span class="ap-badge ap-badge--event ap-badge--dot">مؤتمر دولي</span><span class="ap-badge ap-badge--consulting ap-badge--dot">استشارة</span><span class="ap-badge ap-badge--solid">الأكثر طلبا</span></div>
+    <div class="demo-row"><span class="demo-label">الحالة</span><span class="ap-badge ap-badge--success">مكتمل</span><span class="ap-badge ap-badge--warning">مقاعد محدودة</span><span class="ap-badge ap-badge--danger">مغلق</span><span class="ap-badge ap-badge--info">قريبا</span><span class="ap-badge">مسودة</span></div>
+    <div class="demo-row" id="chipRow"><span class="demo-label">رقائق الفلترة</span><button class="ap-chip is-active">الكل</button><button class="ap-chip">الدوحة</button><button class="ap-chip">لندن</button><button class="ap-chip">إسطنبول</button><button class="ap-chip"><svg class="ap-icon ap-icon--sm"><use href="#i-video"/></svg>افتراضي</button><button class="ap-chip"><svg class="ap-icon ap-icon--sm"><use href="#i-filter"/></svg>فلاتر أخرى</button></div>
+    <div class="demo-row"><span class="demo-label">التقييم والصور الرمزية</span>
+      <span class="ap-rating"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg><b class="ap-num">4.8</b><span class="ap-num">(126 تقييما)</span></span>
+      <span class="ap-avatar-group"><span class="ap-avatar">أح</span><span class="ap-avatar" style="background:var(--cat-training-bg);color:var(--cat-training-fg)">سم</span><span class="ap-avatar" style="background:var(--cat-certificate-bg);color:var(--cat-certificate-fg)">نع</span><span class="ap-avatar" style="background:var(--bg-subtle);color:var(--text-secondary)">+12</span></span>
+      <span class="ap-tooltip is-open" tabindex="0"><button class="ap-btn ap-btn--outline ap-btn--sm ap-btn--icon" aria-label="معلومة"><svg class="ap-icon ap-icon--sm"><use href="#i-info"/></svg></button><span class="ap-tooltip__bubble">70% عملي · 30% نظري</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 14 Navigation ═════════ -->
+<section class="doc-section" id="nav-comp">
+  <div class="doc-section__head"><span class="doc-section__num">14</span><h2>التنقل والتبويبات</h2></div>
+  <p class="doc-lead">هذه هي عناصر التنقل الأساسية في لوحات المتدرب والشركة والمدرب.</p>
+  <div class="grid" style="grid-template-columns:260px 1fr">
+    <div class="demo" style="padding:var(--space-3)">
+      <a class="ap-nav-item is-active" href="#nav-comp"><svg class="ap-icon"><use href="#i-grid"/></svg>لوحتي</a>
+      <a class="ap-nav-item" href="#nav-comp"><svg class="ap-icon"><use href="#i-book"/></svg>دوراتي</a>
+      <a class="ap-nav-item" href="#nav-comp"><svg class="ap-icon"><use href="#i-calendar"/></svg>الجدول</a>
+      <a class="ap-nav-item" href="#nav-comp"><svg class="ap-icon"><use href="#i-award"/></svg>شهاداتي</a>
+      <a class="ap-nav-item" href="#nav-comp"><svg class="ap-icon"><use href="#i-bell"/></svg>الإشعارات<span class="ap-count ap-num">3</span></a>
+      <a class="ap-nav-item" href="#nav-comp"><svg class="ap-icon"><use href="#i-settings"/></svg>الإعدادات</a>
+    </div>
+    <div class="demo" style="display:flex;flex-direction:column;gap:var(--space-6)">
+      <nav class="ap-breadcrumb" aria-label="مسار التنقل"><a href="#nav-comp">الرئيسية</a><svg class="ap-icon ap-icon--sm ap-flip"><use href="#i-chevron-left"/></svg><a href="#nav-comp">البرامج التدريبية</a><svg class="ap-icon ap-icon--sm ap-flip"><use href="#i-chevron-left"/></svg><span aria-current="page">القيادة الاستراتيجية</span></nav>
+      <div class="ap-tabs" data-tabs><button class="ap-tab is-active">نظرة عامة</button><button class="ap-tab">المحاور</button><button class="ap-tab">المدرب</button><button class="ap-tab">المواعيد والمدن</button><button class="ap-tab">التقييمات</button></div>
+      <div class="demo-row"><div class="ap-segmented" data-seg><button class="is-active">شبكة</button><button>قائمة</button><button>تقويم</button></div>
+        <div class="ap-pagination"><button aria-label="السابق"><svg class="ap-icon ap-icon--sm ap-flip"><use href="#i-chevron-right"/></svg></button><button class="is-active ap-num">1</button><button class="ap-num">2</button><button class="ap-num">3</button><button>…</button><button class="ap-num">12</button><button aria-label="التالي"><svg class="ap-icon ap-icon--sm ap-flip"><use href="#i-chevron-left"/></svg></button></div></div>
+      <div class="ap-stepper"><div class="ap-step is-done">اختيار الموعد</div><div class="ap-step is-current">بيانات المشارك</div><div class="ap-step">الدفع</div><div class="ap-step">التأكيد</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 15 Feedback ═════════ -->
+<section class="doc-section" id="feedback">
+  <div class="doc-section__head"><span class="doc-section__num">15</span><h2>التنبيهات والحوارات</h2></div>
+  <p class="doc-lead">ثلاثة مستويات للتنبيه: تنبيه داخل الصفحة، ثم إشعار مؤقت (toast)، ثم نافذة منبثقة (modal). النافذة المنبثقة للقرارات التي لا يمكن التراجع عنها فقط.</p>
+  <div class="grid g2">
+    <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+      <div class="ap-alert"><svg class="ap-icon"><use href="#i-info"/></svg><div><p class="ap-alert__title">الدورة متاحة حضوريا وافتراضيا</p><p class="ap-alert__text">يمكنك تغيير طريقة الحضور حتى 48 ساعة قبل البدء.</p></div></div>
+      <div class="ap-alert ap-alert--success"><svg class="ap-icon"><use href="#i-check-circle"/></svg><div><p class="ap-alert__title">تم تسجيلك في الدورة</p><p class="ap-alert__text">أرسلنا التفاصيل ورابط التقويم إلى بريدك الإلكتروني.</p></div></div>
+      <div class="ap-alert ap-alert--warning"><svg class="ap-icon"><use href="#i-alert"/></svg><div><p class="ap-alert__title">بقي 3 مقاعد فقط</p><p class="ap-alert__text">أكمل التسجيل لتضمن مقعدك في دفعة يناير.</p></div></div>
+      <div class="ap-alert ap-alert--danger"><svg class="ap-icon"><use href="#i-x-circle"/></svg><div><p class="ap-alert__title">لم تكتمل عملية الدفع</p><p class="ap-alert__text">لم يخصم أي مبلغ. تحقق من بيانات البطاقة أو جرّب طريقة دفع أخرى.</p></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start">
+      <div class="ap-toast"><span class="ap-toast__icon"><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg></span>أضيفت الدورة إلى المفضلة<button>تراجع</button></div>
+      <div class="ap-modal" style="animation:none;width:100%">
+        <div class="ap-modal__head"><h3 class="ap-modal__title">إلغاء التسجيل في الدورة؟</h3><button class="ap-btn ap-btn--ghost ap-btn--icon ap-btn--sm" aria-label="إغلاق"><svg class="ap-icon"><use href="#i-x"/></svg></button></div>
+        <div class="ap-modal__body">سيلغى مقعدك في «القيادة الاستراتيجية — الدوحة، 12 يناير». يسترد المبلغ كاملا لأن الإلغاء قبل 7 أيام من البدء.</div>
+        <div class="ap-modal__foot"><button class="ap-btn ap-btn--ghost">تراجع</button><button class="ap-btn ap-btn--danger">نعم، ألغ التسجيل</button></div>
+      </div>
+      <button class="ap-btn ap-btn--outline" id="openModal">افتح نافذة منبثقة حقيقية</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 16 Data ═════════ -->
+<section class="doc-section" id="data">
+  <div class="doc-section__head"><span class="doc-section__num">16</span><h2>الجداول والتقدّم</h2></div>
+  <p class="doc-lead">رأس الجدول هادئ، والأرقام بعرض ثابت (tabular)، والحالة تظهر في شارة. ولون شريط التقدّم يتبع نوع المحتوى.</p>
+  <div class="grid g2">
+    <div class="demo" style="display:flex;flex-direction:column;gap:var(--space-5)">
+      <div><div style="display:flex;justify-content:space-between;font-size:var(--fs-body-sm);margin-bottom:8px"><b>تقدّم الدورة</b><span class="ap-num">65%</span></div><div class="ap-progress"><span style="width:65%"></span></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:var(--fs-body-sm);margin-bottom:8px"><b>ساعات التدريب السنوية</b><span class="ap-num">32 / 40</span></div><div class="ap-progress ap-progress--training"><span style="width:80%"></span></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:var(--fs-body-sm);margin-bottom:8px"><b>متطلبات الشهادة</b><span class="ap-num">100%</span></div><div class="ap-progress ap-progress--success"><span style="width:100%"></span></div></div>
+      <div class="demo-row"><div class="ap-ring" style="--p:65"><span class="ap-num">65%</span></div><div class="ap-ring" style="--p:80;--c:var(--cat-training)"><span class="ap-num">80%</span></div><div class="ap-ring" style="--p:100;--c:var(--success-solid)"><span class="ap-num">✓</span></div></div>
+    </div>
+    <div class="ap-table-wrap"><table class="ap-table">
+      <thead><tr><th>الدورة</th><th>التاريخ</th><th>المدينة</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td><b>إدارة المشاريع الاحترافية</b></td><td class="ap-num">12 يناير 2027</td><td>الدوحة</td><td><span class="ap-badge ap-badge--warning">مقاعد محدودة</span></td></tr>
+        <tr><td><b>تحليل البيانات للمدراء</b></td><td class="ap-num">3 فبراير 2027</td><td>لندن</td><td><span class="ap-badge ap-badge--info">التسجيل مفتوح</span></td></tr>
+        <tr><td><b>الكايزن والإدارة الرشيقة</b></td><td class="ap-num">18 فبراير 2027</td><td>افتراضي</td><td><span class="ap-badge ap-badge--info">التسجيل مفتوح</span></td></tr>
+        <tr><td><b>إعداد الخطط الاستراتيجية</b></td><td class="ap-num">2 ديسمبر 2026</td><td>إسطنبول</td><td><span class="ap-badge ap-badge--success">مكتمل</span></td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<!-- ═════════ 17 States ═════════ -->
+<section class="doc-section" id="states">
+  <div class="doc-section__head"><span class="doc-section__num">17</span><h2>الحالات الفارغة والتحميل</h2></div>
+  <p class="doc-lead">الحالة الفارغة توجّه المستخدم إلى خطوته التالية. وأثناء التحميل نعرض هيكلا بشكل المحتوى (skeleton)، لا مؤشر دوران.</p>
+  <div class="grid g2">
+    <div class="ap-card"><div class="ap-empty"><div class="ap-empty__art"><i></i><i></i><i></i><i></i></div><h4>لم تسجّل في أي دورة بعد</h4><p>تصفّح أكثر من 11 مسارا تدريبيا، واختر ما يناسب أهدافك المهنية.</p><button class="ap-btn ap-btn--leaf">تصفّح البرامج</button></div></div>
+    <div class="ap-card" style="padding:var(--space-2)">
+      <div class="ap-skeleton" style="aspect-ratio:16/8;border-radius:var(--radius-leaf-lg)"></div>
+      <div style="padding:var(--space-4) var(--space-3);display:flex;flex-direction:column;gap:12px">
+        <div class="ap-skeleton" style="height:14px;width:30%"></div><div class="ap-skeleton" style="height:20px;width:85%"></div><div class="ap-skeleton" style="height:14px;width:60%"></div><div class="ap-skeleton" style="height:40px;width:40%;margin-top:8px;border-radius:var(--radius-md)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 18 Catalog ═════════ -->
+<section class="doc-section" id="catalog">
+  <div class="doc-section__head"><span class="doc-section__num">18</span><h2>أنماط المنصة: الكتالوج والتسجيل</h2></div>
+  <p class="doc-lead">هذه مكوّنات مركّبة جاهزة لكتالوج الدورات والمؤتمرات. الصور هنا مؤقتة. في المنصة تستخدم صور حقيقية للقاعات والمتدربين داخل إطار البتلة.</p>
+  <h3>بطاقة الدورة</h3>
+  <p>هي العنصر الأكثر تكرارا في المنصة. يتغير لون الشارة حسب نوع البرنامج.</p>
+  <div class="grid g3">
+    <article class="ap-card ap-card--hover ap-course">
+      <div class="ap-course__media"><div class="ph-media ph-media--orange"><span class="ap-leafmark ap-leafmark--outline"><i></i><i></i><i></i><i></i></span></div><div class="ap-course__tags"><span class="ap-badge ap-badge--training">دورة حضورية</span></div><button class="ap-course__fav" aria-label="المفضلة"><svg class="ap-icon ap-icon--sm"><use href="#i-heart"/></svg></button></div>
+      <div class="ap-course__body">
+        <span class="ap-caption">الإدارة والمهارات الإدارية</span>
+        <h4 class="ap-course__title">القيادة الاستراتيجية وصناعة القرار</h4>
+        <div class="ap-course__meta"><span><svg class="ap-icon ap-icon--sm"><use href="#i-calendar"/></svg><span class="ap-num">12 – 16 يناير</span></span><span><svg class="ap-icon ap-icon--sm"><use href="#i-pin"/></svg>الدوحة</span><span><svg class="ap-icon ap-icon--sm"><use href="#i-clock"/></svg><span class="ap-num">25 ساعة</span></span></div>
+        <span class="ap-rating"><svg><use href="#i-star"/></svg><b class="ap-num">4.9</b><span class="ap-num">(84)</span></span>
+        <div class="ap-course__foot"><div class="ap-price"><span class="ap-price__was ap-num">4,500 ر.ق</span><span class="ap-price__now ap-num">3,900<small>ر.ق</small></span></div><button class="ap-btn ap-btn--sm">سجّل الآن</button></div>
+      </div>
+    </article>
+    <article class="ap-card ap-card--hover ap-course">
+      <div class="ap-course__media"><div class="ph-media ph-media--red"><span class="ap-leafmark ap-leafmark--outline"><i></i><i></i><i></i><i></i></span></div><div class="ap-course__tags"><span class="ap-badge ap-badge--event">مؤتمر دولي</span><span class="ap-badge ap-badge--solid">لندن</span></div><button class="ap-course__fav" aria-label="المفضلة"><svg class="ap-icon ap-icon--sm"><use href="#i-heart"/></svg></button></div>
+      <div class="ap-course__body">
+        <span class="ap-caption">ندوات ومؤتمرات تدريبية</span>
+        <h4 class="ap-course__title">ملتقى التحول المؤسسي والتميز في الأداء</h4>
+        <div class="ap-course__meta"><span><svg class="ap-icon ap-icon--sm"><use href="#i-calendar"/></svg><span class="ap-num">3 – 7 مارس</span></span><span><svg class="ap-icon ap-icon--sm"><use href="#i-globe"/></svg>لندن، المملكة المتحدة</span></div>
+        <span class="ap-badge ap-badge--warning" style="align-self:flex-start">بقي 6 مقاعد</span>
+        <div class="ap-course__foot"><div class="ap-price"><span class="ap-price__now ap-num">€3,200</span></div><button class="ap-btn ap-btn--sm ap-btn--secondary">احجز مقعدك</button></div>
+      </div>
+    </article>
+    <article class="ap-card ap-card--hover ap-course">
+      <div class="ap-course__media"><div class="ph-media ph-media--blue"><span class="ap-leafmark ap-leafmark--outline"><i></i><i></i><i></i><i></i></span></div><div class="ap-course__tags"><span class="ap-badge ap-badge--training">تعلّم ذاتي</span><span class="ap-badge ap-badge--certificate">بشهادة</span></div><button class="ap-course__fav" aria-label="المفضلة"><svg class="ap-icon ap-icon--sm"><use href="#i-heart"/></svg></button></div>
+      <div class="ap-course__body">
+        <span class="ap-caption">تطوير وتحليل الأعمال</span>
+        <h4 class="ap-course__title">أساسيات تحليل البيانات لصنّاع القرار</h4>
+        <div class="ap-course__meta"><span><svg class="ap-icon ap-icon--sm"><use href="#i-video"/></svg><span class="ap-num">24 درسا</span></span><span><svg class="ap-icon ap-icon--sm"><use href="#i-clock"/></svg><span class="ap-num">8 ساعات</span></span><span><svg class="ap-icon ap-icon--sm"><use href="#i-users"/></svg><span class="ap-num">1,240 متدربا</span></span></div>
+        <span class="ap-rating"><svg><use href="#i-star"/></svg><b class="ap-num">4.7</b><span class="ap-num">(312)</span></span>
+        <div class="ap-course__foot"><div class="ap-price"><span class="ap-price__now ap-num">690<small>ر.ق</small></span></div><button class="ap-btn ap-btn--sm ap-btn--outline">ابدأ التعلّم</button></div>
+      </div>
+    </article>
+  </div>
+
+  <h3>بطاقة المدرب وعنصر الموعد</h3>
+  <p>تستخدم في صفحة الدورة، وفي صفحة فريق المدربين، وفي جدول المواعيد.</p>
+  <div class="grid" style="grid-template-columns:280px 1fr">
+    <div class="ap-card ap-trainer"><div class="ap-trainer__photo ph-avatar"></div><h4 class="ap-trainer__name">د. اسم المدرب</h4><span class="ap-trainer__role">خبير الاستراتيجية والتخطيط · معتمد دوليا</span><span class="ap-rating"><svg><use href="#i-star"/></svg><b class="ap-num">4.9</b></span><div class="ap-trainer__stats"><div><b class="ap-num">18</b>سنة خبرة</div><div><b class="ap-num">42</b>برنامجا</div><div><b class="ap-num">3.1k</b>متدرب</div></div></div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+      <div class="ap-session"><div class="ap-session__date"><b class="ap-num">12</b><span>يناير</span></div><div class="ap-session__info"><h5>القيادة الاستراتيجية وصناعة القرار</h5><p><span>الدوحة · المنطقة 27</span><span class="ap-num">9:00 ص – 2:00 م</span><span>حضوري</span></p></div><span class="ap-badge ap-badge--warning">3 مقاعد</span><button class="ap-btn ap-btn--sm">سجّل</button></div>
+      <div class="ap-session"><div class="ap-session__date"><b class="ap-num">03</b><span>مارس</span></div><div class="ap-session__info"><h5>ملتقى التحول المؤسسي</h5><p><span>لندن، المملكة المتحدة</span><span class="ap-num">5 أيام</span><span>مؤتمر</span></p></div><span class="ap-badge ap-badge--info">مفتوح</span><button class="ap-btn ap-btn--sm ap-btn--outline">التفاصيل</button></div>
+      <div class="ap-session"><div class="ap-session__date"><b class="ap-num">18</b><span>فبراير</span></div><div class="ap-session__info"><h5>الكايزن والإدارة الرشيقة</h5><p><span>افتراضي عبر المنصة</span><span class="ap-num">6:00 م بتوقيت الدوحة</span></p></div><span class="ap-badge ap-badge--info">مفتوح</span><button class="ap-btn ap-btn--sm ap-btn--outline">التفاصيل</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 19 LMS ═════════ -->
+<section class="doc-section" id="lms">
+  <div class="doc-section__head"><span class="doc-section__num">19</span><h2>أنماط المنصة: التعلّم الإلكتروني</h2></div>
+  <p class="doc-lead">مكوّنات تجربة التعلّم: قائمة الدروس وحالاتها، وتقدّم المتدرب، وبطاقة الشهادة. نوصي بالوضع الداكن «جرافيت» لمشغّل الفيديو.</p>
+  <div class="grid g2">
+    <div class="ap-lessons">
+      <div class="ap-lessons__head">الوحدة 2: أدوات التحليل الاستراتيجي <span class="ap-num">3 / 5 مكتملة</span></div>
+      <div class="ap-lesson is-done"><span class="ap-lesson__state"><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg></span><span class="ap-lesson__title">تحليل SWOT في بيئة الأعمال الخليجية</span><span class="ap-lesson__time ap-num">12:40</span></div>
+      <div class="ap-lesson is-done"><span class="ap-lesson__state"><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg></span><span class="ap-lesson__title">نموذج PESTEL</span><span class="ap-lesson__time ap-num">09:15</span></div>
+      <div class="ap-lesson is-done"><span class="ap-lesson__state"><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg></span><span class="ap-lesson__title">حالة عملية: إعادة هيكلة قطاع</span><span class="ap-lesson__time ap-num">18:02</span></div>
+      <div class="ap-lesson is-current"><span class="ap-lesson__state"><svg class="ap-icon ap-icon--sm"><use href="#i-play"/></svg></span><span class="ap-lesson__title"><b>بطاقة الأداء المتوازن (BSC)</b></span><span class="ap-lesson__time ap-num">14:30</span></div>
+      <div class="ap-lesson is-locked"><span class="ap-lesson__state"><svg class="ap-icon ap-icon--sm"><use href="#i-lock"/></svg></span><span class="ap-lesson__title">اختبار الوحدة الثانية</span><span class="ap-lesson__time">10 أسئلة</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+      <div class="ap-cert">
+        <div class="ap-cert__seal"><svg class="ap-icon ap-icon--lg"><use href="#i-award"/></svg></div>
+        <span class="ap-badge ap-badge--certificate">شهادة إتمام</span>
+        <h4 class="ap-h3" style="margin:10px 0 4px">القيادة الاستراتيجية وصناعة القرار</h4>
+        <p class="ap-caption" style="margin:0 0 var(--space-4)">صدرت في 16 يناير 2027 · رقم التحقق <span class="mono">APP-2027-0412</span> · <span class="ap-num">25</span> ساعة تدريبية</p>
+        <div class="demo-row"><button class="ap-btn ap-btn--sm"><svg class="ap-icon ap-icon--sm"><use href="#i-download"/></svg>تحميل PDF</button><button class="ap-btn ap-btn--sm ap-btn--outline">مشاركة على LinkedIn</button></div>
+      </div>
+      <div class="ap-card ap-card__body" style="display:flex;gap:var(--space-4);align-items:center"><div class="ap-ring" style="--p:65"><span class="ap-num">65%</span></div><div style="flex:1"><b>تابع من حيث توقفت</b><p class="ap-caption" style="margin:2px 0 0">الدرس 4 من 5 · بطاقة الأداء المتوازن</p></div><button class="ap-btn ap-btn--sm"><svg class="ap-icon ap-icon--sm"><use href="#i-play"/></svg>استكمال</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 20 Corporate ═════════ -->
+<section class="doc-section" id="corporate">
+  <div class="doc-section__head"><span class="doc-section__num">20</span><h2>أنماط المنصة: حسابات الشركات</h2></div>
+  <p class="doc-lead">تحتاج الشركات إلى مؤشرات أداء، وإدارة لمقاعد الموظفين، وباقات تدريب. هذه المكوّنات مبنية لهذه الاحتياجات.</p>
+  <div class="grid g4">
+    <div class="ap-card ap-stat"><div class="ap-stat__top">الموظفون المسجّلون<span class="ap-stat__icon" style="background:var(--cat-consulting-bg);color:var(--cat-consulting-fg)"><svg class="ap-icon"><use href="#i-users"/></svg></span></div><div class="ap-stat__value">148</div><span class="ap-stat__delta ap-num">▲ 12% عن الربع السابق</span></div>
+    <div class="ap-card ap-stat"><div class="ap-stat__top">ساعات التدريب<span class="ap-stat__icon" style="background:var(--cat-training-bg);color:var(--cat-training-fg)"><svg class="ap-icon"><use href="#i-clock"/></svg></span></div><div class="ap-stat__value">2,860</div><span class="ap-stat__delta ap-num">▲ 8%</span></div>
+    <div class="ap-card ap-stat"><div class="ap-stat__top">الشهادات الصادرة<span class="ap-stat__icon" style="background:var(--cat-certificate-bg);color:var(--cat-certificate-fg)"><svg class="ap-icon"><use href="#i-award"/></svg></span></div><div class="ap-stat__value">96</div><span class="ap-stat__delta ap-num">▲ 21%</span></div>
+    <div class="ap-card ap-stat"><div class="ap-stat__top">نسبة الإتمام<span class="ap-stat__icon" style="background:var(--cat-event-bg);color:var(--cat-event-fg)"><svg class="ap-icon"><use href="#i-target"/></svg></span></div><div class="ap-stat__value">78%</div><span class="ap-stat__delta is-down ap-num">▼ 3%</span></div>
+  </div>
+
+  <h3>إدارة مقاعد الموظفين</h3>
+  <p>جدول بمساحة كثيفة، مع إجراءات جماعية للمدراء ومسؤولي الموارد البشرية.</p>
+  <div class="ap-table-wrap"><table class="ap-table">
+    <thead><tr><th><label class="ap-check"><input type="checkbox"></label></th><th>الموظف</th><th>القسم</th><th>المسار الحالي</th><th>التقدّم</th><th>الحالة</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><label class="ap-check"><input type="checkbox" checked></label></td><td><div class="ap-cell-user"><span class="ap-avatar ap-avatar--sm">سع</span><div><b>اسم الموظف</b><span dir="ltr">employee@company.qa</span></div></div></td><td>الموارد البشرية</td><td>إعداد بطاقات الوصف الوظيفي</td><td style="min-width:140px"><div class="ap-progress"><span style="width:90%"></span></div></td><td><span class="ap-badge ap-badge--success">على المسار</span></td><td><button class="ap-btn ap-btn--ghost ap-btn--sm">عرض</button></td></tr>
+      <tr><td><label class="ap-check"><input type="checkbox"></label></td><td><div class="ap-cell-user"><span class="ap-avatar ap-avatar--sm" style="background:var(--cat-training-bg);color:var(--cat-training-fg)">مح</span><div><b>اسم الموظف</b><span dir="ltr">employee2@company.qa</span></div></div></td><td>المالية</td><td>المحاسبة الإدارية</td><td><div class="ap-progress ap-progress--training"><span style="width:40%"></span></div></td><td><span class="ap-badge ap-badge--warning">متأخر</span></td><td><button class="ap-btn ap-btn--ghost ap-btn--sm">تذكير</button></td></tr>
+      <tr><td><label class="ap-check"><input type="checkbox"></label></td><td><div class="ap-cell-user"><span class="ap-avatar ap-avatar--sm" style="background:var(--cat-certificate-bg);color:var(--cat-certificate-fg)">نو</span><div><b>اسم الموظف</b><span dir="ltr">employee3@company.qa</span></div></div></td><td>العمليات</td><td>الكايزن والإدارة الرشيقة</td><td><div class="ap-progress ap-progress--success"><span style="width:100%"></span></div></td><td><span class="ap-badge ap-badge--certificate">حصل على الشهادة</span></td><td><button class="ap-btn ap-btn--ghost ap-btn--sm">الشهادة</button></td></tr>
+    </tbody></table></div>
+
+  <h3>باقات التدريب</h3>
+  <p>تعرض باقات الأفراد والشركات جنبا إلى جنب. الباقة المميّزة خلفيتها كحلية.</p>
+  <div class="grid g3">
+    <div class="ap-card ap-plan"><span class="ap-badge ap-badge--training" style="align-self:flex-start">للأفراد</span><div class="ap-plan__price ap-num">690 <small>ر.ق / دورة</small></div><ul><li><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg>دورة واحدة حضورية أو إلكترونية</li><li><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg>شهادة إتمام رقمية</li><li><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg>المواد التدريبية للتحميل</li></ul><button class="ap-btn ap-btn--outline ap-btn--block" style="margin-top:auto">تصفّح الدورات</button></div>
+    <div class="ap-card ap-plan is-featured ap-card--leaf"><span class="ap-badge" style="align-self:flex-start;background:var(--orange-500);color:var(--navy-950)">الأكثر اختيارا</span><div class="ap-plan__price ap-num">باقة الشركات <small>حتى 50 موظفا</small></div><ul><li><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg>لوحة متابعة للموارد البشرية</li><li><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg>تحليل الاحتياجات التدريبية</li><li><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg>تقارير أداء ربع سنوية</li><li><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg>مدير حساب مخصص</li></ul><button class="ap-btn ap-btn--block ap-btn--leaf" style="margin-top:auto;--_bg:var(--blue-400);--_bg-h:var(--blue-300);--_fg:var(--navy-950)">اطلب عرض سعر</button></div>
+    <div class="ap-card ap-plan"><span class="ap-badge ap-badge--consulting" style="align-self:flex-start">تدريب في مقر العمل</span><div class="ap-plan__price">مخصص <small>حسب الاحتياج</small></div><ul><li><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg>برامج مصممة لثقافة منظمتك</li><li><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg>تقييم قبل التدريب وبعده</li><li><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg>70% عملي · 30% نظري</li></ul><button class="ap-btn ap-btn--secondary ap-btn--block" style="margin-top:auto">احجز استشارة</button></div>
+  </div>
+</section>
+
+<!-- ═════════ 21 Voice ═════════ -->
+<section class="doc-section" id="voice">
+  <div class="doc-section__head"><span class="doc-section__num">21</span><h2>صوت المحتوى</h2></div>
+  <p class="doc-lead">نكتب كمستشار خبير يحترم وقت القارئ. النبرة مهنية بلا تكلّف، والجمل مباشرة وتصف النتيجة، والأرقام دقيقة. نستخدم العربية الفصحى المبسطة، ونخاطب المستخدم بصيغة المفرد «أنت».</p>
+  <div class="grid g4" style="margin-bottom:var(--space-6)">
+    <div class="principle"><h4>واضح</h4><p>جملة واحدة تكفي. نتجنب المصطلحات غير الضرورية.</p></div>
+    <div class="principle"><h4>ممكّن</h4><p>نركّز على ما سيكسبه المتدرب، وهذا امتداد لشعار «نضيف لك القيمة».</p></div>
+    <div class="principle"><h4>دقيق</h4><p>نذكر الأرقام والتواريخ والمدن بدل الأوصاف العامة.</p></div>
+    <div class="principle"><h4>هادئ</h4><p>لا علامات تعجب متكررة، ولا مبالغة، ولا لوم للمستخدم.</p></div>
+  </div>
+  <div class="ap-table-wrap"><table class="ap-table mc-table">
+    <thead><tr><th>الموقف</th><th>تجنّب</th><th>استخدم</th></tr></thead>
+    <tbody>
+      <tr><td><b>زر رئيسي</b></td><td class="mc-bad">إرسال</td><td class="mc-good">سجّل في الدورة</td></tr>
+      <tr><td><b>رسالة خطأ</b></td><td class="mc-bad">خطأ! الرقم غير صالح</td><td class="mc-good">أدخل رقما قطريا من 8 خانات، مثل 3344 3346</td></tr>
+      <tr><td><b>نجاح</b></td><td class="mc-bad">تمت العملية بنجاح!!!</td><td class="mc-good">تم تسجيلك في «القيادة الاستراتيجية». أرسلنا التفاصيل إلى بريدك.</td></tr>
+      <tr><td><b>حالة فارغة</b></td><td class="mc-bad">لا توجد نتائج</td><td class="mc-good">لا توجد دورات بهذه المعايير حاليا. جرّب مدينة أخرى أو اختر «افتراضي».</td></tr>
+      <tr><td><b>تأكيد حذف</b></td><td class="mc-bad">هل أنت متأكد؟</td><td class="mc-good">إلغاء التسجيل في الدورة؟ يسترد المبلغ كاملا قبل 7 أيام من البدء.</td></tr>
+      <tr><td><b>حساب الشركة</b></td><td class="mc-bad">إضافة مستخدمين</td><td class="mc-good">أضف موظفيك وتابع تقدّمهم من لوحة واحدة</td></tr>
+      <tr><td><b>التنسيق</b></td><td class="mc-bad">٣٩٠٠ QR · 12/01/2027</td><td class="mc-good">3,900 ر.ق · 12 يناير 2027</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ═════════ 22 Code ═════════ -->
+<section class="doc-section" id="code">
+  <div class="doc-section__head"><span class="doc-section__num">22</span><h2>الكود والتصدير</h2></div>
+  <p class="doc-lead">مصدر الـ tokens كلها ملف واحد هو <code>tokens/build_tokens.py</code>، ومنه تولّد ملفات المنصات المختلفة. عدّل القيم فيه ثم شغّله، ولا تعدّل الملفات المولّدة يدويا.</p>
+  <div class="grid g4" style="margin-bottom:var(--space-6)">
+    <a class="ap-card ap-card--hover ap-card__body" href="tokens/tokens.css" download style="text-decoration:none;color:inherit"><svg class="ap-icon ap-icon--lg" style="color:var(--text-brand)"><use href="#i-file"/></svg><p style="margin:10px 0 2px"><b>tokens.css</b></p><span class="ap-caption">متغيرات CSS + الأوضاع الأربعة</span></a>
+    <a class="ap-card ap-card--hover ap-card__body" href="tokens/tokens.json" download style="text-decoration:none;color:inherit"><svg class="ap-icon ap-icon--lg" style="color:var(--cat-training)"><use href="#i-file"/></svg><p style="margin:10px 0 2px"><b>tokens.json</b></p><span class="ap-caption">لـ Figma Tokens و Style Dictionary</span></a>
+    <a class="ap-card ap-card--hover ap-card__body" href="tokens/tailwind.config.js" download style="text-decoration:none;color:inherit"><svg class="ap-icon ap-icon--lg" style="color:var(--cat-certificate)"><use href="#i-file"/></svg><p style="margin:10px 0 2px"><b>tailwind.config.js</b></p><span class="ap-caption">سمة Tailwind جاهزة</span></a>
+    <a class="ap-card ap-card--hover ap-card__body" href="tokens/flutter_theme.dart" download style="text-decoration:none;color:inherit"><svg class="ap-icon ap-icon--lg" style="color:var(--cat-event)"><use href="#i-file"/></svg><p style="margin:10px 0 2px"><b>flutter_theme.dart</b></p><span class="ap-caption">لتطبيق الجوال</span></a>
+  </div>
+  <div class="grid g2">
+<pre><span class="c">&lt;!-- 1. Setup --&gt;</span>
+&lt;html <span class="k">lang</span>=<span class="s">"ar"</span> <span class="k">dir</span>=<span class="s">"rtl"</span> <span class="k">data-theme</span>=<span class="s">"light"</span>&gt;
+&lt;link <span class="k">rel</span>=<span class="s">"stylesheet"</span> <span class="k">href</span>=<span class="s">"tokens/tokens.css"</span>&gt;
+&lt;link <span class="k">rel</span>=<span class="s">"stylesheet"</span> <span class="k">href</span>=<span class="s">"components.css"</span>&gt;
+&lt;body <span class="k">class</span>=<span class="s">"ap-root"</span>&gt;
+
+<span class="c">// 2. Switch color mode</span>
+document.documentElement.dataset.theme = <span class="s">'dark-navy'</span>;
+<span class="c">// light | dark-navy | dark-graphite | dark-midnight</span>
+
+<span class="c">&lt;!-- 3. Use a component --&gt;</span>
+&lt;button <span class="k">class</span>=<span class="s">"ap-btn ap-btn--leaf"</span>&gt;Register&lt;/button&gt;</pre>
+<pre><span class="c">/* Always use semantic tokens */</span>
+.course-hero {
+  <span class="k">background</span>: <span class="v">var(--bg-brand)</span>;
+  <span class="k">color</span>: <span class="v">var(--text-inverse)</span>;
+  <span class="k">border-radius</span>: <span class="v">var(--radius-leaf-xl)</span>;
+  <span class="k">padding</span>: <span class="v">var(--space-12)</span>;
+}
+<span class="c">/* ✕ Never hard-code values */</span>
+.bad { <span class="k">color</span>: <span class="s">#2294D2</span>; }
+
+<span class="c">/* Tailwind */</span>
+&lt;div class=<span class="s">"bg-bg-surface text-text-primary
+  rounded-leaf-lg shadow-md p-6"</span>&gt;</pre>
+  </div>
+</section>
+
+<!-- ═════════ 23 Changelog ═════════ -->
+<section class="doc-section" id="changelog">
+  <div class="doc-section__head"><span class="doc-section__num">23</span><h2>سجل الإصدارات</h2></div>
+  <p class="doc-lead">نتبع ترقيم الإصدارات الدلالي (Semantic Versioning). الإصدار الرئيسي لتغيير الهوية، والفرعي لإضافة مكوّنات، والتصحيحي للإصلاحات.</p>
+  <div class="ap-card ap-card__body">
+    <div class="demo-row"><span class="ap-badge ap-badge--consulting">v1.0.0</span><b>الإصدار الأول</b><span class="ap-caption">21 ديسمبر 2026</span></div>
+    <ul style="margin:var(--space-4) 0 0;padding-inline-start:var(--space-5);color:var(--text-secondary);line-height:2">
+      <li><b>أضيف:</b> tokens الألوان (6 تدرجات × 11 درجة)، و tokens دلالية لأربعة أوضاع (فاتح، كحلي، جرافيت، ليلي).</li>
+      <li><b>أضيف:</b> شكل البتلة <code>radius-leaf</code>، وسلّم الطباعة بخط Hacen، والمسافات، والظلال، والحركة.</li>
+      <li><b>أضيف:</b> أكثر من 30 مكوّنا، منها أنماط الكتالوج والتعلّم الإلكتروني وحسابات الشركات.</li>
+      <li><b>أضيف:</b> تصدير الكود بصيغ CSS و JSON و Tailwind و Flutter، وفحص تباين آلي (كل الأزواج تحقق AA).</li>
+      <li><b>معلّق:</b> ملفات SVG رسمية للنسخ البيضاء من الشعار، وصور حقيقية للمركز.</li>
+    </ul>
+  </div>
+  <footer class="doc-footer"><span>© أدمن برو بلس للتدريب والاستشارات الإدارية · الدوحة، قطر</span><span>نضيف لك القيمة · WE ADD THE VALUE</span></footer>
+</section>
+</main>
+</div>
+
+<div class="copy-toast ap-toast" id="copyToast"><span class="ap-toast__icon"><svg class="ap-icon ap-icon--sm"><use href="#i-check"/></svg></span><span id="copyMsg">تم النسخ</span></div>
+
+<script src="tokens/tokens.js"></script>
+<script>
+(function(){
+const T = window.AP_TOKENS, root = document.documentElement;
+const THEMES = {"light":"فاتح","dark-navy":"داكن كحلي","dark-graphite":"داكن جرافيت","dark-midnight":"داكن ليلي"};
+const $ = (s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+
+/* copy */
+const toast=$('#copyToast');let tt;
+function copy(text,label){navigator.clipboard&&navigator.clipboard.writeText(text).catch(()=>{});$('#copyMsg').textContent='نسخ '+(label||text);toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1600)}
+
+/* contrast */
+function lum(h){const c=h.replace('#','').match(/../g).map(x=>{x=parseInt(x,16)/255;return x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function ratio(a,b){const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)}
+const ink=h=>ratio(h,'#FFFFFF')>=ratio(h,'#0B2A4A')?'#fff':'#0B2A4A';
+
+/* brand swatches */
+const BR=[["blue","الأزرق","اللون الأساسي: الإجراءات والروابط والاستشارات"],["orange","البرتقالي","التدريب والدورات والتقييم بالنجوم"],["green","الأخضر","الإنجاز والشهادات والنجاح"],["red","الأحمر","المؤتمرات والتنبيهات والأخطاء"]];
+function hexToCmyk(h){const[r,g,b]=h.replace('#','').match(/../g).map(x=>parseInt(x,16)/255);const k=1-Math.max(r,g,b);if(k===1)return'0 0 0 100';return[r,g,b].map(v=>Math.round((1-v-k)/(1-k)*100)).concat(Math.round(k*100)).join(' ')}
+$('#brandSwatches').innerHTML=BR.map(([k,n,u])=>{const h=T.brand[k];const rgb=h.replace('#','').match(/../g).map(x=>parseInt(x,16)).join(', ');return `<button class="brand-sw" style="background:${h}" data-copy="${h}"><div><h4>${n}</h4><p>${u}</p></div><dl><dt>HEX</dt><dd>${h}</dd><dt>RGB</dt><dd>${rgb}</dd><dt>CMYK</dt><dd>${hexToCmyk(h)}</dd><dt>على الأبيض</dt><dd>${ratio(h,'#FFFFFF').toFixed(2)}:1</dd></dl></button>`}).join('')+
+`<button class="brand-sw" style="background:${T.primitives.navy['900']};grid-column:span 2" data-copy="${T.primitives.navy['900']}"><div><h4>الكحلي — لون الاتجاه الهجين</h4><p>خلفيات الواجهات التسويقية والأزرار الثانوية والرأس والتذييل. مشتق من الأزرق ليمنح العلامة طابعا أكثر رسمية.</p></div><dl><dt>HEX</dt><dd>${T.primitives.navy['900']}</dd><dt>على الأبيض</dt><dd>${ratio(T.primitives.navy['900'],'#FFFFFF').toFixed(2)}:1</dd></dl></button>`+
+`<button class="brand-sw" style="background:${T.primitives.neutral['50']};color:${T.primitives.neutral['900']};border:1px solid var(--border-subtle);grid-column:span 2" data-copy="${T.primitives.neutral['50']}"><div><h4>المحايد</h4><p>رمادي مائل للأزرق، للخلفيات والنصوص والحدود. يحمل 60% من أي شاشة.</p></div><dl><dt>canvas</dt><dd>${T.primitives.neutral['50']}</dd><dt>text</dt><dd>${T.primitives.neutral['900']}</dd></dl></button>`;
+
+/* scales */
+const SC=[["blue","أزرق","Primary"],["orange","برتقالي","Training"],["green","أخضر","Success"],["red","أحمر","Event / Danger"],["navy","كحلي","Brand dark"],["neutral","محايد","Neutral"]];
+$('#scales').innerHTML=SC.map(([k,n,e])=>`<div class="scale"><div class="scale__name">${n}<span>${k} · ${e}</span></div>${Object.entries(T.primitives[k]).map(([s,h])=>`<button class="sw ${(k!=='navy'&&k!=='neutral'&&s==='500')||(k==='navy'&&s==='900')?'is-base':''}" style="background:${h};color:${ink(h)}" data-copy="var(--${k}-${s})" title="${h}"><b>${s}</b><span class="mono">${h}</span></button>`).join('')}</div>`).join('');
+
+/* semantic table */
+const USE={"bg-canvas":"خلفية الصفحة","bg-surface":"البطاقات والحقول","bg-surface-raised":"النوافذ والقوائم المنبثقة","bg-subtle":"رؤوس الجداول، المرور","bg-muted":"الهياكل، المسارات الفارغة","bg-inverse":"الإشعارات المؤقتة، التلميحات","bg-brand":"أقسام البطل، الباقة المميزة","bg-brand-soft":"العنصر النشط، الخلفيات الهادئة","text-primary":"العناوين والنص الأساسي","text-secondary":"الفقرات الثانوية","text-muted":"البيانات الوصفية والتلميحات","text-inverse":"النص على الخلفية المعكوسة","text-on-action":"النص على الزر الرئيسي","text-link":"الروابط","text-brand":"النص المميز، التبويب النشط","border-subtle":"الفواصل وحدود البطاقات","border-default":"حدود الحقول","border-strong":"حدود الحقول عند المرور","border-focus":"حلقة التركيز","action-primary":"الزر الرئيسي","action-primary-hover":"الزر الرئيسي عند المرور","action-secondary":"الزر الثانوي (كحلي)","action-disabled":"خلفية العنصر المعطّل","text-disabled":"نص العنصر المعطّل"};
+function renderSem(){const th=root.dataset.theme||'light';$('#semThemeName').textContent=THEMES[th];const sem=T.semantic[th];$('#semTable').innerHTML=Object.keys(USE).map(k=>`<tr data-copy="var(--${k})" style="cursor:pointer"><td><span class="sem-dot" style="background:var(--${k})"></span></td><td><code>--${k}</code></td><td class="ap-caption mono">${sem[k].ref}</td><td class="mono ap-caption">${sem[k].value}</td><td>${USE[k]}</td></tr>`).join('')}
+
+/* theme cards */
+const TC=[["light","فاتح","الافتراضي للمنصة والواجهات التسويقية."],["dark-navy","كحلي","موصى به: يمتد من هوية العلامة."],["dark-graphite","جرافيت","محايد، مناسب لجلسات التعلّم والفيديو."],["dark-midnight","ليلي","أسود حقيقي، لشاشات OLED وأعلى تباين."]];
+$('#themeCards').innerHTML=TC.map(([k,n,d])=>`<div class="theme-card" data-theme="${k}"><div class="theme-card__preview"><div class="mini"><span class="ap-badge ap-badge--training" style="align-self:flex-start">دورة حضورية</span><h5>القيادة الاستراتيجية</h5><p>12 يناير · الدوحة · 25 ساعة</p><div class="ap-progress"><span style="width:60%"></span></div><div class="mini__row"><button class="ap-btn ap-btn--sm">سجّل الآن</button><button class="ap-btn ap-btn--sm ap-btn--outline">التفاصيل</button></div></div></div><div class="theme-card__cap"><h4>${n}${k==='dark-navy'?' <span class="ap-badge ap-badge--success">موصى به</span>':''}</h4><p>${d}</p><button class="ap-btn ap-btn--link ap-body-sm" data-apply="${k}" style="margin-top:6px">طبّق على الصفحة</button></div></div>`).join('');
+
+/* contrast */
+let cTheme='light';
+$('#contrastTabs').innerHTML=Object.entries(THEMES).map(([k,n])=>`<button data-ct="${k}" class="${k==='light'?'is-active':''}">${n}</button>`).join('');
+const KIND={text:'نص',ui:'عنصر/حد'};
+function renderContrast(){const rows=T.contrastAudit[cTheme],sem=T.semantic[cTheme];$('#contrastTable').innerHTML=rows.map(r=>`<tr><td><span class="cpair" style="background:${sem[r.bg].value};color:${sem[r.fg].value};${r.kind==='ui'?`box-shadow:inset 0 0 0 3px ${sem[r.fg].value}`:''}">${r.kind==='ui'?'':'أب'}</span></td><td><code>${r.fg}</code></td><td><code>${r.bg}</code></td><td class="ap-caption">${KIND[r.kind]}</td><td class="ap-num"><b>${r.ratio.toFixed(2)}:1</b></td><td class="${r.AA?'pass':'fail'}">${r.AA?'✓ ناجح':'✕'}</td><td class="${r.AAA?'pass':'ap-caption'}">${r.AAA?'✓ ناجح':'—'}</td></tr>`).join('')}
+$('#contrastTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cTheme=b.dataset.ct;$$('#contrastTabs button').forEach(x=>x.classList.toggle('is-active',x===b));renderContrast()});
+
+/* type scale */
+const AR={"display-1":"نضيف لك القيمة","display-2":"برامج تدريبية تصنع الفرق","h1":"القيادة الاستراتيجية وصناعة القرار","h2":"محاور البرنامج التدريبي","h3":"تحليل الاحتياجات التدريبية","h4":"ماذا ستتعلم في هذه الدورة؟","body-lg":"نعتمد أساليب حديثة في التدريب تبدأ بتحديد الاحتياج التدريبي، ثم الحوار وتبادل الخبرات وتطبيق الحالات العملية.","body":"يضم فريقنا نخبة من المدربين المتميزين ذوي الخبرة الطويلة في مجال التدريب والاستشارات الإدارية على مستوى المنطقة.","body-sm":"تصمّم البرامج حسب احتياج المنظمة: 70% تطبيق عملي و30% محتوى نظري.","label":"البريد الإلكتروني","caption":"آخر تحديث: 21 ديسمبر 2026 · الدوحة"};
+$('#typeScale').innerHTML=Object.entries(T.typography.scale).map(([k,v])=>`<div class="type-row" data-copy="var(--fs-${k})"><div class="type-row__meta"><b>${k}</b><span>${v.size}px / ${v.lineHeight} / ${v.weight}</span><span class="ap-caption" style="font-family:inherit">${v.usage}</span></div><p class="type-row__sample" style="font-size:${v.size}px;line-height:${v.lineHeight};font-weight:${v.weight}">${AR[k]}</p></div>`).join('');
+
+/* spacing */
+$('#spaceScale').innerHTML=Object.entries(T.space).filter(([k])=>k!=='0').sort((a,b)=>a[1]-b[1]).map(([k,v])=>`<div class="space-row"><code>space-${k}</code><span class="ap-num ap-caption">${v}px</span><i style="width:${v*2.2}px"></i></div>`).join('');
+
+/* radius */
+$('#radiusScale').innerHTML=Object.entries(T.radius).map(([k,v])=>`<div class="rbox" style="border-radius:${Math.min(v,55)}px;height:100px">${k}<span>${v===9999?'9999':v}px</span></div>`).join('');
+
+/* icons */
+const IC=['search','calendar','clock','pin','user','users','book','award','video','play','lock','heart','star','globe','building','briefcase','bell','mail','phone','download','file','chart','grid','home','filter','settings','target','plus','check','x','info','alert','chevron-left','arrow-left','copy','logout'];
+$('#iconGrid').innerHTML=IC.map(n=>`<div class="icon-cell" data-copy="i-${n}"><svg class="ap-icon"><use href="#i-${n}"/></svg>${n}</div>`).join('');
+
+/* motion */
+$('#motionDemo').innerHTML=Object.entries(T.motion.easing).map(([k,v])=>`<div class="motion-demo"><code style="width:110px">${k}</code><div class="motion-track" data-ease="${v}"><span class="motion-dot" style="transition:inset-inline-start var(--duration-slower) ${v}"></span></div></div>`).join('')+'<p class="ap-caption">standard للمعظم · emphasized للدخول (نوافذ، بطاقات) · exit للخروج والإغلاق</p>';
+$$('.motion-track').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('motion-go')));
+
+/* theme switching */
+function setTheme(t){root.dataset.theme=t;try{localStorage.setItem('ap-theme',t)}catch(e){}$$('#themeSwitch button').forEach(b=>b.classList.toggle('is-active',b.dataset.t===t));renderSem()}
+$('#themeSwitch').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTheme(b.dataset.t)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-apply]');if(a){setTheme(a.dataset.apply);window.scrollTo({top:0,behavior:'smooth'})}});
+setTheme(root.dataset.theme||'light');renderContrast();
+
+/* copy delegation */
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c&&!e.target.closest('[data-apply]'))copy(c.dataset.copy)});
+
+/* tabs / segmented / chips */
+$$('[data-tabs],[data-seg]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...g.children].forEach(x=>x.classList.toggle('is-active',x===b))}));
+$('#chipRow').addEventListener('click',e=>{const b=e.target.closest('.ap-chip');if(b)b.classList.toggle('is-active')});
+
+/* modal */
+$('#openModal').addEventListener('click',()=>{const d=document.createElement('div');d.className='ap-modal-backdrop';d.innerHTML=`<div class="ap-modal" role="dialog" aria-modal="true"><div class="ap-modal__head"><h3 class="ap-modal__title">طلب عرض سعر للشركات</h3><button class="ap-btn ap-btn--ghost ap-btn--icon ap-btn--sm" data-close aria-label="إغلاق"><svg class="ap-icon"><use href="#i-x"/></svg></button></div><div class="ap-modal__body"><div class="ap-field"><span class="ap-field__label">عدد الموظفين</span><input class="ap-input" placeholder="مثال: 25"></div></div><div class="ap-modal__foot"><button class="ap-btn ap-btn--ghost" data-close>إلغاء</button><button class="ap-btn" data-close>أرسل الطلب</button></div></div>`;document.body.appendChild(d);const close=()=>d.remove();d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))close()});document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});$('input',d).focus()});
+
+/* nav: active section + mobile */
+const links=$$('.doc-nav a');const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('is-active',l.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-30% 0px -65% 0px'});
+$$('main section[id]').forEach(s=>io.observe(s));
+$('#menuBtn').addEventListener('click',()=>$('#docNav').classList.toggle('is-open'));
+links.forEach(l=>l.addEventListener('click',()=>$('#docNav').classList.remove('is-open')));
+})();
+</script>
+</body>
+</html>
