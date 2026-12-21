@@ -1,5 +1,7 @@
 # Admin Pro Plus — Design System v1.0.0
 
+**الموقع المنشور:** https://aljompolaty.github.io/admin-pro-plus-design-system/ — **PDF:** [AdminProPlus-Design-System-v1.0.pdf](AdminProPlus-Design-System-v1.0.pdf)
+
 نظام تصميم منصة أدمن برو بلس للتدريب والاستشارات الإدارية (كتالوج + تسجيل + تعلّم إلكتروني، للأفراد والشركات).
 
 ## الملفات
